@@ -37,6 +37,8 @@ Au 2026-10-26, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 7 · REFUTED
 Au 2026-10-26, après #75 : **OPEN 1 · LANDED 0 · SHIPPED 8 · REFUTED 2** (B11 → SHIPPED, re-prouvé sur `main` efd34a4 ; reste B02 OPEN)
 Au 2026-11-02, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 8 · REFUTED 2** (B12 ouvert et LANDED dans la PR de cet audit : `happy-dom` 21.0.4, dev ; B02 OPEN depuis 49 jours)
 
+Au 2026-12-01, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 9 · REFUTED 2** (B13 ouvert et LANDED dans la PR de cet audit : `cross-spawn` 7.1.2 ; B02 OPEN depuis 78 jours)
+
 ---
 
 ## B01 — `main` n'est pas protégé : aucun gate n'est opposable
@@ -889,6 +891,38 @@ npx vitest run --coverage   # → 15 fichiers, 206 tests verts, 98,08/91,79/96,0
 ```
 
 CI de `main` verte sur `f86d0dd` (run 179).
+
+---
+
+## B13 — `cross-spawn` critical (GHSA-ghv9-86vm-4v8m) dans l'arbre de production : le gate d'audit de la CI casse au prochain push
+
+- [ ] **statut: LANDED** · ouvert le 2026-12-01 (audit hebdomadaire) · corrigé sur `claude/eager-feynman-0wjjii` · sécurité (chaîne de build)
+
+`cross-spawn` 7.0.6 (`>=7.0.0 <7.1.0` : injection de commande sous Windows avec un fichier batch).
+Le paquet est tiré en `dependencies` par `@astrojs/vercel › @vercel/functions › @vercel/oidc ›
+@vercel/cli-exec › execa`, et en dev par `eslint`. Il ne s'exécute ni dans le navigateur ni
+sous Windows en prod. Mais il figure dans l'arbre de production, et
+`npm audit --omit=dev --audit-level=high` (`ci.yml:52`) le refuse : le prochain push de code sur `main` sera rouge.
+
+**Correctif (branche)** — `package-lock.json` seul (`npm update cross-spawn`, 3 lignes) : 7.1.2.
+`npm audit fix` aurait réécrit 1 100 lignes du verrou. Il a été écarté.
+
+**Preuve re-exécutable**
+
+```sh
+npm ci && npm audit --omit=dev --audit-level=high; echo exit=$?
+#   main d87a3e5 → cross-spawn critical, exit=1 ; branche → moderate seuls, exit=0
+```
+
+Gates locaux sur la branche : `astro check` + ESLint 0, Vitest 15 fichiers / 206 tests verts, build OK.
+
+### Relevés du 2026-12-01 (`main` `d87a3e5`)
+
+- Vitest : 15 fichiers / 206 tests verts, 0 ignoré, 10 s. Couverture : 98,08 / 91,79 / 96,05 / 98,91,
+  avec des seuils à 95 / 85 / 88 / 97.
+- `main` est protégé. `any` et `!` en production : 0. Supabase hors services : 0.
+- Licences : aucune copyleft livrée.
+- B02 est ouvert depuis 78 jours.
 
 ---
 
