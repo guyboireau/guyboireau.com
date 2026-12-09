@@ -2,13 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import PricingSimulator from '../components/PricingSimulator.tsx'
-import MentionPrix from '../components/MentionPrix.astro'
 import Icone from '../components/Icone.astro'
 
-const title = 'Services et tarifs | Guy Boireau, développeur web à Bordeaux'
+const title = 'Services | Guy Boireau, développeur web à Bordeaux'
 const description =
-  'Diagnostic à 1 400 €, premier outil en service de 6 000 à 10 000 €, sites à partir de 490 €, suivi mensuel dès 79 € par mois. Prix nets, au forfait.'
+  "Diagnostic, applications métier, automatisations, sites et suivi mensuel. Chaque projet est chiffré au forfait après un premier échange gratuit."
 
 const faq = [
   {
@@ -16,8 +14,12 @@ const faq = [
     a: "C'est la fiche qui apparaît sur Google Maps quand on cherche un artisan ou un commerce près de chez soi. Je la crée si elle n'existe pas. Je mets à jour vos horaires, j'ajoute des photos de vos réalisations, je publie des actualités et je réponds aux avis.",
   },
   {
-    q: 'Y a-t-il un engagement de durée ?',
-    a: "Les formules mensuelles sont engagées 12 mois, et le premier mois est offert. Vous pouvez changer de formule pendant cette période. La même formule existe sans engagement, pour 20 € de plus par mois.",
+    q: 'Pourquoi les prix ne sont-ils pas affichés ?',
+    a: "Parce que deux projets qui se ressemblent sur le papier n'ont presque jamais le même coût : volume, outils à relier, données à reprendre, niveau de suivi attendu. Je préfère vous annoncer un prix juste après un premier échange gratuit qu'un tarif d'appel qui change au devis. Le devis est au forfait : le prix signé est le prix payé.",
+  },
+  {
+    q: 'Y a-t-il un engagement de durée sur le suivi ?',
+    a: "Le suivi mensuel existe avec ou sans engagement. Les deux options et leur prix figurent dans le devis, et vous pouvez changer de formule en cours de route.",
   },
   {
     q: "Qu'est-ce qui est inclus dans le suivi mensuel ?",
@@ -25,7 +27,7 @@ const faq = [
   },
   {
     q: 'À quoi sert le diagnostic si je sais déjà ce que je veux ?',
-    a: "Il confirme votre intuition, ou il la corrige. Il chiffre ce que l'existant vous coûte chaque année et classe les pistes par rapport entre gain et effort. Vous savez alors par quoi commencer. S'il est suivi d'un projet dans les 3 mois, il est déduit.",
+    a: "Il confirme votre intuition, ou il la corrige. Il chiffre ce que l'existant vous coûte chaque année et classe les pistes par rapport entre gain et effort. Vous savez alors par quoi commencer. S'il est suivi d'un projet dans les 3 mois, son prix est déduit.",
   },
   {
     q: 'Pourquoi commencer par un seul processus ?',
@@ -41,22 +43,21 @@ const faq = [
   },
   {
     q: 'Comment se passe un dépannage informatique ?',
-    a: "Vous me contactez et on fixe un créneau. Je me connecte à votre ordinateur à distance, avec votre accord, et je règle le problème. Je facture le temps réellement passé.",
+    a: "Vous me contactez et on fixe un créneau. Je me connecte à votre ordinateur à distance, avec votre accord, et je règle le problème. Le tarif est annoncé avant l'intervention, puis je facture le temps réellement passé.",
   },
   {
     q: "Qu'est-ce qu'une automatisation ? Par où commencer ?",
-    a: "Une automatisation fait une seule tâche à votre place : envoyer une réponse, ranger une information, préparer un devis, relancer un client. La plus simple (un déclencheur, une action) coûte 100 € et est livrée sous 48 h. Si vous ne savez pas par où commencer, le diagnostic à 1 400 € recense vos tâches répétitives et les classe par priorité.",
+    a: "Une automatisation fait une seule tâche à votre place : envoyer une réponse, ranger une information, préparer un devis, relancer un client. La plus simple (un déclencheur, une action) est livrée en quelques jours. Si vous ne savez pas par où commencer, le diagnostic recense vos tâches répétitives et les classe par priorité.",
   },
   {
-    q: 'Combien coûte une automatisation avec intelligence artificielle ?',
-    a: "Les automatisations qui intègrent un modèle de langage (réponse contextuelle, lecture de document, génération de contenu) démarrent à 500 €, avec un support de 60 jours et une documentation. Le tarif exact dépend du nombre d'étapes et des outils à connecter.",
+    q: "Et les automatisations avec intelligence artificielle ?",
+    a: "Elles intègrent un modèle de langage quand il apporte quelque chose : réponse contextuelle, lecture de document, génération de contenu. Elles sont livrées avec une documentation et une période de support. Le prix dépend du nombre d'étapes et des outils à connecter, et il est fixé au devis.",
   },
 ]
 
 const formules = [
   {
     nom: 'Présence',
-    prix: '79 €',
     resume: 'Votre site en ligne et votre fiche Google à jour.',
     inclus: [
       'Hébergement en France et nom de domaine',
@@ -71,7 +72,6 @@ const formules = [
   },
   {
     nom: 'Essentiel',
-    prix: '149 €',
     resume: 'Pour être visible et faire évoluer votre contenu.',
     inclus: [
       'Tout ce que contient Présence',
@@ -83,7 +83,6 @@ const formules = [
   },
   {
     nom: 'Croissance',
-    prix: '299 €',
     resume: 'Pour un travail régulier sur votre visibilité en ligne.',
     inclus: [
       'Tout ce que contient Essentiel',
@@ -140,13 +139,12 @@ const automatisations = [
     <!-- Intro -->
     <section class="bg-creme border-b border-ligne pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto">
-        <p class="etiquette mb-6">Services et tarifs</p>
+        <p class="etiquette mb-6">Services</p>
         <h1 class="text-4xl md:text-6xl leading-[1.08] mb-6">On commence petit, on met en service, puis on élargit.</h1>
         <p class="text-lg md:text-xl text-encre-2 leading-relaxed max-w-3xl">
           Je travaille par étapes. Un diagnostic pour voir où votre temps se perd. Un premier outil mis en service. Puis les suivants.
-          Chaque prix est fixé au forfait avant de commencer.
+          Chaque projet est chiffré au forfait, après un premier échange gratuit : le prix signé est le prix payé.
         </p>
-        <MentionPrix class="mt-6" />
       </div>
     </section>
 
@@ -162,11 +160,11 @@ const automatisations = [
         <div class="carte p-6 md:p-10 apparition">
           <div class="flex flex-col md:flex-row gap-8">
             <div class="md:w-1/3 shrink-0">
-              <p class="chiffre text-4xl mb-1">1 400 €</p>
-              <p class="font-mono text-[13px] text-encre-3 mb-6">2 jours d'intervention</p>
+              <p class="chiffre text-4xl mb-1">2 jours</p>
+              <p class="font-mono text-[13px] text-encre-3 mb-6">d'intervention, chez vous ou à distance</p>
               <a href="/contact?subject=Diagnostic" class="btn-primary w-full">Demander un diagnostic</a>
               <p class="text-encre-2 text-sm mt-4 leading-relaxed">
-                Déduit du projet s'il commence dans les 3 mois.
+                Son prix est déduit du projet s'il commence dans les 3 mois.
               </p>
             </div>
             <div class="flex-1">
@@ -203,8 +201,8 @@ const automatisations = [
         <div class="carte p-6 md:p-10 apparition">
           <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 pb-8 border-b border-ligne">
             <div>
-              <p class="chiffre text-4xl mb-1">de 6 000 à 10 000 €</p>
-              <p class="font-mono text-[13px] text-encre-3">Livré en 4 à 8 semaines</p>
+              <p class="chiffre text-4xl mb-1">4 à 8 semaines</p>
+              <p class="font-mono text-[13px] text-encre-3">Du cadrage à la mise en service, au forfait</p>
             </div>
             <a href="/contact?subject=Premier%20lot" class="btn-primary shrink-0">
               En parler<span class="sr-only"> : premier outil en service</span>
@@ -269,9 +267,9 @@ const automatisations = [
 
         <div class="carte-creme p-6 md:p-8 apparition flex flex-col md:flex-row md:items-center gap-6">
           <div class="flex-1">
-            <p class="chiffre text-2xl mb-2">à partir de 100 € l'automatisation</p>
+            <p class="chiffre text-2xl mb-2">Livrée testée et documentée</p>
             <p class="text-encre-2">
-              Simple : 100 €. Standard : 250 €. Avec intelligence artificielle : à partir de 500 €. Livrée testée et documentée.
+              De la réponse automatique à un formulaire jusqu'à la lecture de documents par intelligence artificielle. Chaque automatisation est chiffrée selon ses étapes et les outils à relier.
             </p>
           </div>
           <a href="/automatisations" class="btn-secondary shrink-0">Voir des exemples</a>
@@ -284,20 +282,48 @@ const automatisations = [
       <div class="max-w-5xl mx-auto">
         <div class="apparition mb-12 max-w-2xl">
           <p class="etiquette mb-4">Sites pour artisans et commerces</p>
-          <h2 class="section-title">Composez votre site, le prix se calcule</h2>
+          <h2 class="section-title">Un site qui fait appeler, et que je garde en service</h2>
           <p class="text-lg text-encre-2">
-            <span class="chiffre">490 €</span> de mise en service, puis un abonnement mensuel. Cochez les options dont vous avez besoin.
+            Une mise en service, puis un suivi mensuel. On compose ensemble ce dont votre activité a besoin, et vous recevez un devis au forfait.
           </p>
         </div>
 
-        <div id="simulateur" class="scroll-mt-24">
-          <PricingSimulator client:visible />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 apparition">
+          <div class="carte p-6 md:p-8">
+            <h3 class="text-xl mb-4">Toujours compris</h3>
+            <ul class="space-y-3">
+              {[
+                'Maquette validée avant le développement',
+                'Site rapide, lisible sur téléphone',
+                'Référencement de base et fiche Google Business',
+                'Hébergement en France, nom de domaine et certificat',
+                'Formation pour modifier vos contenus vous-même',
+              ].map((item) => (
+                <li class="flex items-start gap-3 text-encre-2">
+                  <Icone nom="check" class="text-primary-500 mt-0.5 shrink-0" />{item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="carte p-6 md:p-8">
+            <h3 class="text-xl mb-4">Selon votre activité</h3>
+            <ul class="space-y-3 text-encre-2">
+              <li>Prise de rendez-vous en ligne</li>
+              <li>Galerie de réalisations, blog ou actualités</li>
+              <li>Petite boutique en ligne</li>
+              <li>Version en plusieurs langues</li>
+              <li>Rédaction des textes</li>
+              <li>Reprise d'un site existant, à l'identique, sans perdre vos adresses ni votre référencement</li>
+            </ul>
+          </div>
         </div>
 
-        <p class="text-encre-2 mt-12 apparition">
-          Vous avez besoin d'une application plutôt que d'un site ? Un développement spécifique démarre à <span class="chiffre">1 500 €</span>.
-          <a href="/contact" class="lien">Décrivez-moi votre besoin</a>.
-        </p>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-8 apparition">
+          <a href="/contact?subject=Site%20web" class="btn-primary">Demander un devis</a>
+          <p class="text-encre-2">
+            Besoin d'une application plutôt que d'un site ? <a href="/contact" class="lien">Décrivez-moi votre besoin</a>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -307,7 +333,7 @@ const automatisations = [
         <div class="apparition mb-12 max-w-2xl">
           <p class="etiquette mb-4">Suivi mensuel</p>
           <h2 class="section-title">Trois formules pour un site tenu à jour</h2>
-          <p class="text-lg text-encre-2">Engagement de 12 mois, premier mois offert. Sans engagement : 20 € de plus par mois.</p>
+          <p class="text-lg text-encre-2">Avec ou sans engagement. Le prix dépend de votre site et figure dans le devis.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -315,7 +341,6 @@ const automatisations = [
             <div class={`carte p-6 md:p-8 apparition flex flex-col ${formule.recommandee ? 'border-primary-500 border-2' : ''}`}>
               {formule.recommandee && <p class="etiquette mb-4">Recommandée</p>}
               <h3 class="text-2xl mb-2">{formule.nom}</h3>
-              <p class="mb-3"><span class="chiffre text-3xl">{formule.prix}</span> <span class="text-encre-3">par mois</span></p>
               <p class="text-encre-2 mb-6">{formule.resume}</p>
               <ul class="space-y-3 flex-grow mb-8">
                 {formule.inclus.map((item) => (
@@ -352,8 +377,7 @@ const automatisations = [
         <div class="flex flex-col md:flex-row gap-8">
           <Icone nom="monitor" taille={32} class="text-primary-500 shrink-0" />
           <div>
-            <h2 class="text-2xl md:text-3xl mb-2">Dépannage informatique</h2>
-            <p class="mb-4"><span class="chiffre text-3xl">35 €</span> <span class="text-encre-3">de l'heure</span></p>
+            <h2 class="text-2xl md:text-3xl mb-4">Dépannage informatique</h2>
             <p class="text-encre-2 mb-6">
               À distance, pour les professionnels et les particuliers. Virus, lenteur, connexion, installation d'un logiciel, récupération de données.
             </p>
@@ -361,8 +385,8 @@ const automatisations = [
               {[
                 'Prise en main à distance, avec votre accord',
                 'Diagnostic gratuit avant intervention',
-                'Facturation au temps réellement passé',
-                'Disponible en soirée et le week-end',
+                "Tarif annoncé avant l'intervention, au temps réellement passé",
+                'Interventions en soirée et le samedi',
               ].map((item) => (
                 <li class="flex items-start gap-3 text-encre-2">
                   <Icone nom="check" class="text-primary-500 mt-0.5 shrink-0" />{item}

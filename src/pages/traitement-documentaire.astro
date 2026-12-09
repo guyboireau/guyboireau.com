@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import MentionPrix from '../components/MentionPrix.astro'
 import Icone from '../components/Icone.astro'
 
 const title = 'Traitement automatique de documents | Guy Boireau, développeur web à Bordeaux'
@@ -222,7 +221,7 @@ const faq = [
       </div>
     </section>
 
-    <!-- Tarifs -->
+    <!-- Budget -->
     <section class="section">
       <div class="max-w-4xl mx-auto">
         <div class="apparition mb-12 max-w-2xl">
@@ -231,8 +230,7 @@ const faq = [
         </div>
 
         <div class="carte p-6 md:p-10 apparition">
-          <p class="chiffre text-4xl md:text-5xl mb-3">de 9 000 à 22 000 €</p>
-          <p class="text-encre-2 mb-8">Selon le périmètre : types de documents, volume, systèmes à raccorder.</p>
+          <p class="text-encre-2 text-lg mb-8">Le prix dépend du périmètre : types de documents, volume, systèmes à raccorder. Il est fixé après le diagnostic, au forfait.</p>
 
           <dl class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {[
@@ -248,7 +246,7 @@ const faq = [
           </dl>
 
           <p class="text-encre-2 mb-8">
-            Ces chiffres n'ont pas de sens sans avoir vu vos documents. Le diagnostic préalable mesure la variété réelle de vos pièces
+            Aucun chiffre n'a de sens sans avoir vu vos documents. Le diagnostic préalable mesure la variété réelle de vos pièces
             et le taux d'automatisation atteignable, avant que vous ne vous engagiez.
           </p>
 
@@ -256,7 +254,6 @@ const faq = [
             <a href="/contact?subject=Traitement%20documentaire" class="btn-primary">Demander un diagnostic</a>
             <a href="/services" class="btn-secondary">Le détail du diagnostic</a>
           </div>
-          <MentionPrix class="mt-6" />
         </div>
       </div>
     </section>

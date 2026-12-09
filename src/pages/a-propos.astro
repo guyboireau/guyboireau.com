@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro'
 
 const title = 'À propos | Guy Boireau, développeur web à Bordeaux'
 const description =
-  "Développeur indépendant à Bordeaux. Mastère Expert en développement Web (Ynov, titre RNCP de niveau 7), trois ans d'alternance chez Bassetti sur un logiciel industriel."
+  "Développeur indépendant à Bordeaux, en mission chez Floa depuis octobre 2026. Mastère Expert en développement Web (Ynov, titre RNCP de niveau 7), trois ans d'alternance chez Bassetti sur un logiciel industriel."
 
 const competences = [
   { titre: 'Interfaces', items: ['React', 'React Native', 'TypeScript', 'JavaScript', 'HTML et CSS', 'Vite', 'Astro'] },
@@ -20,10 +20,17 @@ const competences = [
 
 const experiences = [
   {
+    title: 'Support applicatif, en mission',
+    company: 'Floa',
+    period: 'Depuis octobre 2026',
+    description: "Support applicatif de Floa Pay, la solution de paiement fractionné de Floa : diagnostic des incidents d'intégration et de paiement, analyse des échanges d'API, réponses aux marchands en français et en anglais.",
+    techs: ['API REST', 'Webhooks', 'KQL', 'Jira'],
+  },
+  {
     title: 'Développeur indépendant',
     company: 'Guy Boireau EI',
     period: "Depuis novembre 2025",
-    description: "Applications métier, automatisation et traitement de documents. Sites pour artisans et commerces, hébergement et suivi mensuel.",
+    description: "Applications métier, automatisation et traitement de documents. Sites pour artisans, commerces et PME industrielles, hébergement et suivi mensuel. Clients : Niido, groupe Chandioux, Arnault Janvier, La Lucarne Péniche.",
     techs: ['React', 'React Native', 'NestJS', 'Supabase', 'TypeScript', 'Astro'],
   },
   {
@@ -117,6 +124,11 @@ const principes = [
           </p>
           <p>
             Depuis novembre 2025, je travaille à mon compte. Je développe des applications, des automatisations et des sites, puis je les héberge et je les suis.
+          </p>
+          <p>
+            Depuis octobre 2026, je suis aussi en mission chez <strong class="text-encre font-medium">Floa</strong>, au support applicatif de Floa Pay.
+            J'y vois chaque jour ce qui casse dans une intégration de paiement, et pourquoi. Mes clients gardent le même interlocuteur :
+            je continue leur suivi, et je prends quelques nouveaux projets, en nombre limité.
           </p>
           <ul class="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[13px] text-encre-2 pt-4">
             <li><span data-annees-experience>{anneesExperience()}</span> ans d'expérience</li>

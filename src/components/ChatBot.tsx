@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import { useChat } from '../hooks/useChat'
 
 const SUGGESTIONS = [
-  'Quels sont vos tarifs ?',
+  'Comment se passe un devis ?',
   'Guy est-il disponible pour un projet ?',
   "C'est quoi une automatisation IA ?",
   'Quels projets Guy a-t-il réalisés ?',
@@ -105,7 +105,7 @@ export default function ChatBot() {
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center gap-4">
             <p className="text-encre-2 text-sm">
-              Posez une question sur les services, les projets ou les tarifs de Guy Boireau.
+              Posez une question sur les services, les projets ou la façon de travailler de Guy Boireau.
             </p>
             <div className="flex flex-wrap gap-2 justify-center">
               {SUGGESTIONS.map((s) => (

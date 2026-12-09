@@ -28,6 +28,11 @@ describe('prompt système de l’assistant', () => {
     expect(SYSTEM_PROMPT).toMatch(/TVA non applicable, art\. 293 B du CGI/)
   })
 
+  it('ne cite aucun prix : le site n’en publie plus depuis décembre 2026', () => {
+    expect(SYSTEM_PROMPT).not.toMatch(/€|\beuros?\b/)
+    expect(SYSTEM_PROMPT).toMatch(/Ne cite JAMAIS de prix/)
+  })
+
   it('ne collecte pas de données personnelles dans la conversation', () => {
     expect(SYSTEM_PROMPT).toMatch(/Ne demande pas de coordonnées ni d'autres données personnelles/)
     expect(SYSTEM_PROMPT).toMatch(/données sensibles/)
@@ -48,6 +53,6 @@ describe('prompt système de l’assistant', () => {
     const lignesProjets = SYSTEM_PROMPT.split('\n').filter((l) => /^(Stack|Hébergement) :/.test(l))
     expect(lignesProjets.length).toBeGreaterThan(0)
     for (const ligne of lignesProjets) expect(ligne).not.toContain('Vercel')
-    expect(SYSTEM_PROMPT.match(/serveur privé virtuel \(VPS\) OVHcloud/g)).toHaveLength(2)
+    expect(SYSTEM_PROMPT.match(/serveur privé virtuel \(VPS\) OVHcloud/g)).toHaveLength(3)
   })
 })
