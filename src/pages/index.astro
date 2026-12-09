@@ -4,7 +4,6 @@ import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import Footer from '../components/Footer.astro'
 import ChatBot from '../components/ChatBot.tsx'
-import MentionPrix from '../components/MentionPrix.astro'
 import Icone from '../components/Icone.astro'
 import { AVIS } from '../data/avis'
 import AvisClients from '../components/AvisClients.astro'
@@ -12,9 +11,11 @@ import ListeAvis from '../components/ListeAvis.astro'
 import { Image } from 'astro:assets'
 import lalucarneDesktop from '../assets/lalucarne-desktop.png'
 import lalucarneMobile from '../assets/lalucarne-mobile.png'
-import niidoAdmin from '../assets/niido-admin.png'
+import niidoDesktop from '../assets/niido-desktop.png'
 import niidoMobile from '../assets/niido-mobile.png'
-import arnaultDesktop from '../assets/arnault-desktop.webp'
+import arnaultDesktop from '../assets/arnault-desktop.png'
+import chandiouxDesktop from '../assets/chandioux-desktop.png'
+import chandiouxMobile from '../assets/chandioux-mobile.png'
 
 const title = 'Développeur web à Bordeaux : applications et sites | Guy Boireau'
 const description =
@@ -79,6 +80,26 @@ const etapes = [
 
 const realisations = [
   {
+    title: 'Niido',
+    subtitle: 'Une application mobile qui vérifie les justificatifs des prestataires',
+    description:
+      "Les pièces d'identité et justificatifs sont lus et contrôlés automatiquement. Une personne ne reprend que les cas douteux. Paiement sécurisé, messagerie, quatre rôles d'utilisateurs et un espace d'administration.",
+    techs: ['React Native', 'Expo', 'Supabase', 'Stripe'],
+    link: null,
+    status: 'En production depuis octobre 2026',
+    images: { desktop: niidoDesktop, mobile: niidoMobile },
+  },
+  {
+    title: 'Groupe Chandioux',
+    subtitle: 'Quatre sites industriels repris, hébergés et suivis',
+    description:
+      "Quatre sites bloqués chez un ancien prestataire, reconstruits à l'identique sans perdre une adresse, rapatriés en France avec leurs noms de domaine, puis maintenus au forfait mensuel.",
+    techs: ['Astro 7', 'VPS OVHcloud', 'Supervision'],
+    link: 'https://industries-mecaniques-bourbonnais.fr',
+    status: 'En production',
+    images: { desktop: chandiouxDesktop, mobile: chandiouxMobile },
+  },
+  {
     title: 'La Lucarne Péniche',
     subtitle: 'Une programmation culturelle publiée par l’équipe elle-même',
     description:
@@ -97,16 +118,6 @@ const realisations = [
     link: 'https://www.arnault-janvier-vitrail.fr',
     status: 'En production',
     images: { desktop: arnaultDesktop },
-  },
-  {
-    title: 'Niido',
-    subtitle: 'Une application mobile qui vérifie les justificatifs des prestataires',
-    description:
-      "Les pièces d'identité et justificatifs sont lus et contrôlés automatiquement. Une personne ne reprend que les cas douteux. Quatre rôles d'utilisateurs et un espace d'administration.",
-    techs: ['React Native', 'Expo', 'Supabase', 'TypeScript'],
-    link: null,
-    status: 'En bêta privée, pas encore sur les stores',
-    images: { desktop: niidoAdmin, mobile: niidoMobile },
   },
 ]
 
@@ -154,7 +165,7 @@ const offreSite = [
         </div>
 
         <div class="mt-12 apparition">
-          <a href="/services" class="btn-secondary">Voir les services et les tarifs</a>
+          <a href="/services" class="btn-secondary">Voir les services</a>
         </div>
       </div>
     </section>
@@ -186,8 +197,8 @@ const offreSite = [
       <div class="max-w-6xl mx-auto">
         <div class="apparition mb-12 max-w-2xl">
           <p class="etiquette mb-4">Réalisations</p>
-          <h2 class="section-title">Trois projets, trois clients</h2>
-          <p class="text-lg text-encre-2">Des projets en ligne ou en test, présentés avec l'accord des clients.</p>
+          <h2 class="section-title">Quatre clients, quatre projets en service</h2>
+          <p class="text-lg text-encre-2">Des projets en production, présentés avec l'accord des clients.</p>
         </div>
 
         <div class="space-y-8">
@@ -208,7 +219,7 @@ const offreSite = [
               <div class="flex flex-col md:flex-row gap-4 mb-6">
                 <Image
                   src={project.images.desktop}
-                  alt={`Capture d'écran du site ${project.title} sur ordinateur`}
+                  alt={`Capture d'écran de ${project.title} sur ordinateur`}
                   widths={project.images.mobile ? [480, 960] : [480, 960, 1440]}
                   sizes={project.images.mobile ? '(max-width: 768px) 100vw, 640px' : '(max-width: 768px) 100vw, 960px'}
                   format="webp"
@@ -295,12 +306,12 @@ const offreSite = [
 
         <div class="carte-creme p-6 md:p-8 apparition flex flex-col md:flex-row md:items-center gap-6">
           <div class="flex-1">
-            <p class="font-mono text-2xl font-medium text-primary-700 mb-2">490 € de mise en service, puis un abonnement mensuel</p>
+            <p class="font-mono text-2xl font-medium text-primary-700 mb-2">Une mise en service, puis un suivi mensuel</p>
             <p class="text-encre-2">
-              Sur la page des tarifs, cochez les options dont vous avez besoin et le total se calcule. Engagement de 12 mois, premier mois offert.
+              On regarde ensemble ce dont votre activité a besoin. Vous recevez un devis au forfait, sans surprise.
             </p>
           </div>
-          <a href="/services#simulateur" class="btn-primary shrink-0">Calculer mon tarif</a>
+          <a href="/services#sites" class="btn-primary shrink-0">Voir ce qui est compris</a>
         </div>
       </div>
     </section>
@@ -316,12 +327,11 @@ const offreSite = [
               Pour les professionnels et les particuliers. Je prends la main sur votre ordinateur, avec votre accord, et je règle le problème.
             </p>
             <ul class="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[13px] text-encre-2 mb-6">
-              <li><span class="text-primary-700 font-medium">35 € de l'heure</span></li>
+              <li><span class="text-primary-700 font-medium">Tarif annoncé avant l'intervention</span></li>
               <li>Entièrement à distance</li>
               <li>Réponse sous 24 h</li>
             </ul>
             <a href="/contact" class="btn-secondary">Demander un dépannage</a>
-            <MentionPrix class="mt-4" />
           </div>
         </div>
       </div>

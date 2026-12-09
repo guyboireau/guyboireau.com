@@ -147,8 +147,10 @@ exiger(
 exiger('404.html', [/<meta name="robots" content="noindex/]);
 if (existsSync(join(RACINE, '404.html')) && /rel="canonical"/.test(lire('404.html'))) signaler('/404.html', 'URL canonique sur une page noindex');
 
-for (const page of ['index.html', 'services/index.html', 'automatisations/index.html', 'facturation-electronique/index.html', 'hebergement-exploitation/index.html', 'traitement-documentaire/index.html']) {
-  exiger(page, ['Prix nets. TVA non applicable, art. 293 B du CGI', 'href="/cgv"']);
+// Depuis le 2026-12-09, le site ne publie plus de prix : chaque projet est
+// chiffré au devis. Seules les CGV gardent des montants légaux (indemnité de 40 €).
+for (const page of ['index.html', 'services/index.html', 'automatisations/index.html', 'facturation-electronique/index.html', 'hebergement-exploitation/index.html', 'traitement-documentaire/index.html', 'developpeur-web-bordeaux/index.html', 'prestataire-informatique-bordeaux/index.html', 'a-propos/index.html', 'projets/index.html', 'contact/index.html']) {
+  exiger(page, ['href="/cgv"'], [/\d\s?€/, /€\s?\/\s?mois/]);
 }
 
 // Le bandeau défilant (et son bouton pause) a été retiré le 2026-10-01 : plus

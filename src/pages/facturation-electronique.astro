@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import MentionPrix from '../components/MentionPrix.astro'
 import Icone from '../components/Icone.astro'
 
 const title = 'Facturation électronique : se mettre en conformité | Guy Boireau, Bordeaux'
@@ -83,7 +82,6 @@ const etapes = [
 const offres = [
   {
     title: 'Diagnostic de conformité',
-    price: '900 €',
     duration: 'Livré sous 1 semaine',
     desc: "Où vous en êtes, ce qui manque, et quelle plateforme convient à votre situation.",
     items: [
@@ -97,7 +95,6 @@ const offres = [
   },
   {
     title: 'Connecteur',
-    price: 'de 3 500 à 8 000 €',
     duration: 'Selon le nombre de flux',
     desc: "Le pont entre votre outil de gestion et la plateforme agréée.",
     items: [
@@ -111,7 +108,6 @@ const offres = [
   },
   {
     title: 'Mise en place complète',
-    price: 'de 6 000 à 12 000 €',
     duration: 'Selon le périmètre',
     desc: "Du diagnostic à la première clôture, sans intermédiaire supplémentaire.",
     items: [
@@ -255,7 +251,6 @@ const faq = [
           {offres.map((offre) => (
             <div class={`carte p-6 md:p-8 apparition flex flex-col ${offre.highlighted ? 'border-2 border-primary-500' : ''}`}>
               <h3 class="text-2xl mb-2">{offre.title}</h3>
-              <p class="chiffre text-3xl mb-1">{offre.price}</p>
               <p class="font-mono text-[13px] text-encre-3 mb-4">{offre.duration}</p>
               <p class="text-encre-2 mb-6">{offre.desc}</p>
               <ul class="space-y-3 flex-grow mb-8">
@@ -275,7 +270,6 @@ const faq = [
         <p class="text-encre-2 mt-8 apparition max-w-2xl">
           Prix au forfait, annoncés avant de commencer. Le diagnostic est déduit du projet s'il commence dans les 3 mois.
         </p>
-        <MentionPrix class="mt-3" />
       </div>
     </section>
 
@@ -305,7 +299,7 @@ const faq = [
       <div class="max-w-4xl mx-auto apparition">
         <h2 class="text-3xl md:text-4xl text-creme mb-4">Commencez par le diagnostic</h2>
         <p class="text-creme-sourd text-lg mb-8 max-w-2xl">
-          Une semaine, 900 €, un document écrit : ce que vous devez faire, avec quelle plateforme, pour quel budget.
+          Une semaine, un prix fixé d'avance, un document écrit : ce que vous devez faire, avec quelle plateforme, pour quel budget.
           Si votre outil actuel suffit, le document le dira aussi.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">

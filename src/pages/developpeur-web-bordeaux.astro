@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import MentionPrix from '../components/MentionPrix.astro'
 import Icone from '../components/Icone.astro'
 import ListeAvis from '../components/ListeAvis.astro'
 import { AVIS } from '../data/avis'
@@ -19,14 +18,14 @@ const offres = [
   {
     icone: 'globe',
     titre: 'Sites pour artisans et commerces',
-    texte: "Un site rapide, lisible sur téléphone, que vous mettez à jour vous-même. Mise en service à partir de 490 €.",
+    texte: "Un site rapide, lisible sur téléphone, que vous mettez à jour vous-même, avec un suivi mensuel.",
     lien: '/services#sites',
     libelle: 'Les formules de site',
   },
   {
     icone: 'app-window',
     titre: 'Applications métier',
-    texte: "Suivi de commandes, planning d'interventions, fiches de contrôle. Premier outil en service de 6 000 à 10 000 €.",
+    texte: "Suivi de commandes, planning d'interventions, fiches de contrôle. Un premier outil en service en 4 à 8 semaines.",
     lien: '/services',
     libelle: 'Les applications métier',
   },
@@ -60,7 +59,7 @@ const proximite = [
 const faq = [
   {
     q: 'Combien coûte un site web chez vous ?',
-    a: "La mise en service d'un site commence à 490 €. Le suivi mensuel commence à 79 € par mois, avec l'hébergement, le nom de domaine, les sauvegardes et la fiche Google. Le prix exact figure sur un devis à prix fixe.",
+    a: "Cela dépend de ce dont votre activité a besoin : nombre de pages, prise de rendez-vous, boutique, langues. Après un premier échange gratuit, vous recevez un devis à prix fixe pour la mise en service et pour le suivi mensuel, qui comprend l'hébergement, le nom de domaine, les sauvegardes et la fiche Google.",
   },
   {
     q: 'Pouvez-vous venir dans mes locaux ?',
@@ -139,7 +138,6 @@ const faq = [
             </div>
           ))}
         </div>
-        <MentionPrix class="mt-8" />
       </div>
     </section>
 
@@ -214,7 +212,6 @@ const faq = [
             </details>
           ))}
         </div>
-        <MentionPrix class="mt-8" />
       </div>
     </section>
 
@@ -227,7 +224,7 @@ const faq = [
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href="/contact?subject=Site%20web" class="btn-primary">Me parler de votre projet</a>
-          <a href="/services" class="inline-flex items-center justify-center px-6 py-3 border border-creme-sourd text-creme font-medium rounded hover:bg-creme/10 transition-colors">Voir les services et les tarifs</a>
+          <a href="/services" class="inline-flex items-center justify-center px-6 py-3 border border-creme-sourd text-creme font-medium rounded hover:bg-creme/10 transition-colors">Voir les services</a>
         </div>
       </div>
     </section>
