@@ -38,6 +38,7 @@ Au 2026-10-26, après #75 : **OPEN 1 · LANDED 0 · SHIPPED 8 · REFUTED 2** (B1
 Au 2026-11-02, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 8 · REFUTED 2** (B12 ouvert et LANDED dans la PR de cet audit : `happy-dom` 21.0.4, dev ; B02 OPEN depuis 49 jours)
 
 Au 2026-12-01, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 9 · REFUTED 2** (B13 ouvert et LANDED dans la PR de cet audit : `cross-spawn` 7.1.2 ; B02 OPEN depuis 78 jours)
+Au 2026-12-15, audit hebdomadaire : **OPEN 1 · LANDED 0 · SHIPPED 10 · REFUTED 2** (B13 → SHIPPED, re-prouvé sur `main` `c8d7fcf` ; B02 OPEN depuis 92 jours)
 
 ---
 
@@ -896,7 +897,7 @@ CI de `main` verte sur `f86d0dd` (run 179).
 
 ## B13 — `cross-spawn` critical (GHSA-ghv9-86vm-4v8m) dans l'arbre de production : le gate d'audit de la CI casse au prochain push
 
-- [ ] **statut: LANDED** · ouvert le 2026-12-01 (audit hebdomadaire) · corrigé sur `claude/eager-feynman-0wjjii` · sécurité (chaîne de build)
+- [x] **statut: SHIPPED** (2026-12-15, #81 `5218796`, re-prouvé sur `main` `c8d7fcf`) · ouvert le 2026-12-01 (audit hebdomadaire) · corrigé sur `claude/eager-feynman-0wjjii` · sécurité (chaîne de build)
 
 `cross-spawn` 7.0.6 (`>=7.0.0 <7.1.0` : injection de commande sous Windows avec un fichier batch).
 Le paquet est tiré en `dependencies` par `@astrojs/vercel › @vercel/functions › @vercel/oidc ›
@@ -923,6 +924,26 @@ Gates locaux sur la branche : `astro check` + ESLint 0, Vitest 15 fichiers / 206
 - `main` est protégé. `any` et `!` en production : 0. Supabase hors services : 0.
 - Licences : aucune copyleft livrée.
 - B02 est ouvert depuis 78 jours.
+
+### Re-preuve du 2026-12-15 (`main` `c8d7fcf`) — B13 SHIPPED
+
+```sh
+git checkout c8d7fcf && npm ci
+npm ls cross-spawn --all | grep -o 'cross-spawn@[0-9.]*' | sort -u   # → cross-spawn@7.1.2 seul
+npm audit --omit=dev --audit-level=high; echo exit=$?                 # → 7 moderate, exit=0
+gh api 'repos/guyboireau/guyboireau.com/commits/c8d7fcf/check-runs' \
+  --jq '.check_runs[]|[.name,.conclusion]|@tsv'                       # → ci, build-vps, 🔐 Détection de secrets : success
+```
+
+### Relevés du 2026-12-15 (`main` `c8d7fcf`)
+
+- Vitest : 14 fichiers / 198 tests verts, 0 ignoré, 13,5 s (le simulateur de prix et son test sont
+  retirés par #82). Couverture : 97,82 / 91,1 / 94,64 / 98,78, seuils 95 / 85 / 88 / 97 tenus.
+- Arbre complet : 14 moderate, 0 high, 0 critical. Arbre de production : 7 moderate.
+- `main` protégé (ruleset 23932480 actif, checks requis `ci`, `build-vps`, `🔐 Détection de secrets`).
+- `any` et `!` en production : 0 (ESLint, règles forcées en `error`). Supabase hors services : 0.
+- Licences livrées : LGPL-3.0-or-later pour `@img/sharp-libvips-*` (copyleft faible, bibliothèque liée dynamiquement par `sharp`), aucune GPL/AGPL/SSPL.
+- B02 est ouvert depuis 92 jours.
 
 ---
 
