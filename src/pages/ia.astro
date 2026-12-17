@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+
+const title = "Usage de l'intelligence artificielle | Guy Boireau, développeur web à Bordeaux"
+const description =
+  "Où j'utilise l'IA, avec quel modèle, chez quel fournisseur, où vont les données, et ce qui n'y passe jamais. Une page tenue à jour, pas une promesse générale."
+const keywords =
+  "usage IA développeur freelance, IA confidentialité données clients, Mistral France, IA locale, transparence IA"
+
+// Chaque ligne décrit un usage réellement en place. À mettre à jour à chaque changement de fournisseur.
+const usages = [
+  {
+    ou: "L'assistant de ce site",
+    quoi: "Répondre aux questions des visiteurs qui choisissent de l'utiliser, sur la page d'accueil.",
+    modele: 'Ministral (Mistral AI)',
+    lieu: "Relais sur mon serveur en France, puis Mistral AI, société française, qui traite dans l'Union européenne.",
+    donnees: "Les conversations ne sont pas conservées par le site. Mistral AI les garde 30 jours pour détecter les abus et ne s'en sert pas pour entraîner ses modèles.",
+  },
+  {
+    ou: 'Mes outils internes automatisés',
+    quoi: "Trier mes propres e-mails, rédiger des résumés, des rapports mensuels et des brouillons à partir de données que je relis.",
+    modele: "Ministral (Mistral AI), puis Gemini en secours",
+    lieu: "Un relais sur mon serveur en France choisit le fournisseur. Mistral traite en Europe ; Gemini est appelé depuis l'Espace économique européen.",
+    donnees: "Uniquement des fournisseurs qui n'entraînent pas leurs modèles sur ces données. Chaque outil a sa propre clé, limitée à ce qu'il doit faire, et chaque appel est journalisé.",
+  },
+  {
+    ou: 'Le tri de mes e-mails',
+    quoi: "Classer chaque message (urgent, normal, à archiver).",
+    modele: 'Qwen 2.5 (3 milliards de paramètres), en local',
+    lieu: 'Sur mon serveur, en France. Rien ne sort de la machine.',
+    donnees: "Le contenu des e-mails n'est envoyé à aucun service extérieur pour ce tri.",
+  },
+  {
+    ou: 'Mon travail de développement',
+    quoi: "Écrire, relire et tester du code, préparer de la documentation.",
+    modele: "Claude (Anthropic) comme assistant de code ; Qwen3-Coder en local sur demande",
+    lieu: "Anthropic, États-Unis, y compris sur des projets clients. Sur mon ordinateur, sans service extérieur, pour le modèle local.",
+    donnees: "Les secrets et les données personnelles restent en dehors de ces échanges. Si un client le demande, son code n'est relu que par le modèle installé sur ma machine.",
+  },
+]
+
+const jamais = [
+  "Les mots de passe, clés d'accès et autres secrets de mes clients ou de leurs serveurs.",
+  "Les données personnelles des clients de mes clients (noms, adresses, paiements, documents).",
+  "Une décision qui vous concerne : l'IA prépare, une personne relit et décide.",
+  "Vos e-mails ou vos fichiers, envoyés à un modèle qui s'entraîne dessus.",
+]
+---
+
+<BaseLayout {title} {description} {keywords}>
+  <Header />
+  <main id="contenu" tabindex="-1" class="focus:outline-none">
+    <section class="bg-creme border-b border-ligne pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <p class="etiquette mb-6">Transparence</p>
+        <h1 class="text-4xl md:text-6xl leading-[1.08] mb-6">Où j'utilise l'IA, et où vont les données</h1>
+        <p class="text-lg md:text-xl text-encre-2 leading-relaxed max-w-3xl">
+          L'intelligence artificielle fait partie de mes outils. Voici, usage par usage, quel modèle
+          j'utilise, chez quel fournisseur, où passent les données, et ce qui n'y passe jamais.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-5xl mx-auto">
+        <div class="apparition mb-12 max-w-2xl">
+          <p class="etiquette mb-4">Usages en place</p>
+          <h2 class="section-title">Quatre usages, décrits tels qu'ils tournent</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {usages.map((u) => (
+            <div class="carte p-6 apparition">
+              <h3 class="text-xl mb-3">{u.ou}</h3>
+              <p class="text-encre-2 text-[15px] leading-relaxed mb-4">{u.quoi}</p>
+              <dl class="text-[15px] leading-relaxed space-y-2">
+                <div><dt class="font-semibold inline">Modèle : </dt><dd class="inline text-encre-2">{u.modele}</dd></div>
+                <div><dt class="font-semibold inline">Où : </dt><dd class="inline text-encre-2">{u.lieu}</dd></div>
+                <div><dt class="font-semibold inline">Données : </dt><dd class="inline text-encre-2">{u.donnees}</dd></div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-creme border-y border-ligne">
+      <div class="max-w-4xl mx-auto">
+        <div class="apparition mb-8">
+          <p class="etiquette mb-4">Les limites</p>
+          <h2 class="section-title">Ce qui ne passe jamais par une IA en ligne</h2>
+        </div>
+        <ul class="space-y-3 text-encre-2 leading-relaxed list-disc pl-6">
+          {jamais.map((j) => <li>{j}</li>)}
+        </ul>
+        <p class="mt-8 text-encre-2 leading-relaxed">
+          Le détail des données traitées par l'assistant du site figure dans la
+          <a href="/confidentialite#assistant-ia" class="underline">politique de confidentialité</a>.
+          Une question sur un usage précis : <a href="/contact" class="underline">écrivez-moi</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

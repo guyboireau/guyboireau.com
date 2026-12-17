@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { BRIQUES_EUROPEENNES, PAS_ENCORE } from '../data/souverainete'
+
+const title = 'Hébergement en France et outils européens | Guy Boireau, développeur web à Bordeaux'
+const description =
+  "Où sont hébergés vos sites et vos données, quels fournisseurs je fais intervenir, ce qui est déjà européen et ce qui ne l'est pas encore. Une liste vérifiable, tenue à jour."
+const keywords =
+  'hébergement France PME, souveraineté numérique développeur, outils européens, hébergement OVHcloud, données en France'
+---
+
+<BaseLayout {title} {description} {keywords}>
+  <Header />
+  <main id="contenu" tabindex="-1" class="focus:outline-none">
+    <section class="bg-creme border-b border-ligne pt-28 pb-16 md:pt-36 md:pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <p class="etiquette mb-6">Souveraineté</p>
+        <h1 class="text-4xl md:text-6xl leading-[1.08] mb-6">Vos données en France, avec des outils européens</h1>
+        <p class="text-lg md:text-xl text-encre-2 leading-relaxed max-w-3xl">
+          Je choisis autant que possible des fournisseurs européens, et j'héberge moi-même ce qui peut l'être,
+          sur mon serveur en France. Ce qui ne l'est pas encore est listé plus bas, avec le cap : je migre
+          progressivement.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-5xl mx-auto">
+        <div class="apparition mb-10 max-w-2xl">
+          <p class="etiquette mb-4">Déjà en place</p>
+          <h2 class="section-title">Ce qui tourne en Europe</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[15px] leading-relaxed">
+            <thead><tr class="border-b border-ligne"><th class="py-3 pr-4">Usage</th><th class="py-3 pr-4">Fournisseur</th><th class="py-3">Où</th></tr></thead>
+            <tbody>
+              {BRIQUES_EUROPEENNES.map((b) => (
+                <tr class="border-b border-ligne/60"><td class="py-3 pr-4">{b.quoi}</td><td class="py-3 pr-4 text-encre-2">{b.chez}</td><td class="py-3 text-encre-2">{b.ou}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-creme border-y border-ligne">
+      <div class="max-w-5xl mx-auto">
+        <div class="apparition mb-10 max-w-2xl">
+          <p class="etiquette mb-4">En cours</p>
+          <h2 class="section-title">Ce qui n'est pas encore européen</h2>
+          <p class="text-encre-2 leading-relaxed mt-4">
+            Je préfère le dire plutôt que de laisser croire que tout l'est.
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[15px] leading-relaxed">
+            <thead><tr class="border-b border-ligne"><th class="py-3 pr-4">Usage</th><th class="py-3 pr-4">Fournisseur</th><th class="py-3">Où</th></tr></thead>
+            <tbody>
+              {PAS_ENCORE.map((b) => (
+                <tr class="border-b border-ligne/60"><td class="py-3 pr-4">{b.quoi}</td><td class="py-3 pr-4 text-encre-2">{b.chez}</td><td class="py-3 text-encre-2">{b.ou}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-8 text-encre-2 leading-relaxed">
+          L'usage de l'intelligence artificielle est détaillé sur la page <a href="/ia" class="underline">Où j'utilise l'IA</a>,
+          l'hébergement et le suivi sur la page <a href="/hebergement-exploitation" class="underline">Hébergement et suivi</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

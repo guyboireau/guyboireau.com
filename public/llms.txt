@@ -15,6 +15,8 @@
 - [Facturation électronique](https://guyboireau.com/facturation-electronique): diagnostic de conformité (une semaine), connecteur vers une plateforme agréée, accompagnement complet
 - [Automatisations IA](https://guyboireau.com/automatisations): automatisations livrées clés en main, testées et documentées, en trois niveaux
 - [Hébergement et exploitation](https://guyboireau.com/hebergement-exploitation): hébergement sur un serveur privé virtuel OVHcloud en France, supervision, mises à jour et sauvegardes, compris dans les formules de suivi
+- [Hébergement en France et outils européens](https://guyboireau.com/souverainete): ce qui tourne déjà chez des fournisseurs européens ou sur le serveur de Guy en France (OVHcloud, Scaleway, Mistral AI, outils auto-hébergés), et ce qui ne l'est pas encore (GitHub, Claude, messagerie, nom de domaine), en migration progressive
+- [Où j'utilise l'IA](https://guyboireau.com/ia): chaque usage de l'intelligence artificielle, avec le modèle, le fournisseur, le lieu des données et ce qui n'y passe jamais
 
 ## Pages principales
 
