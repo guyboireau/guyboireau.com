@@ -18,7 +18,7 @@ const sommaire = [
 ]
 ---
 
-<PageLegale {title} {description} titre="Politique de confidentialité" miseAJour="2026-10-15" {sommaire}>
+<PageLegale {title} {description} titre="Politique de confidentialité" miseAJour="2026-12-17" {sommaire}>
   <p>
     Cette page explique quelles données personnelles le site guyboireau.com traite, pourquoi, pendant combien de
     temps et avec quels prestataires. Elle couvre aussi les messages écrits directement à
@@ -177,9 +177,10 @@ const sommaire = [
       domaine. Ils arrivent sur ses serveurs en France, qui ne les gardent que le temps de les faire suivre, puis
       sont transférés, éventuellement par des serveurs situés aux États-Unis, vers la messagerie Gmail de Guy
       Boireau (Google). Un programme trie automatiquement le courrier reçu pour le classer et le résumer : il
-      passe par le relais du serveur de l’éditeur, en France, puis par l’API Gemini de Google, aux États-Unis.
-      Google ne se sert pas de ces messages pour entraîner ses modèles et ne les garde que pour une durée
-      limitée, afin de détecter les abus. Les réponses de Guy Boireau partent de Gmail par le service d’envoi
+      passe par le relais du serveur de l’éditeur, en France, puis par Mistral AI (France, traitement dans
+      l’Union européenne) ou, en secours, par l’API Gemini de Google appelée depuis l’Espace économique
+      européen. Ni l’un ni l’autre ne se sert de ces messages pour entraîner ses modèles ; ils ne les gardent que
+      pour une durée limitée, afin de détecter les abus. Les réponses de Guy Boireau partent de Gmail par le service d’envoi
       de Resend (Resend, Inc., États-Unis).
     </dd>
   </dl>
@@ -197,21 +198,21 @@ const sommaire = [
     <dd>Intérêt légitime (article 6.1.f du RGPD) : assurer la disponibilité et l’intégrité du service.</dd>
     <dt>Durée</dt>
     <dd>
-      Une copie est faite chaque nuit : 14 copies sont gardées sur le serveur, 30 copies chiffrées sur Google Drive
-      et 30 copies chiffrées sur l’ordinateur de l’éditeur, en France ; la plus ancienne a donc 30 jours.
+      Une copie est faite chaque nuit : 14 copies sont gardées sur le serveur, 30 copies chiffrées chez OVHcloud
+      (Object Storage, Strasbourg) et 30 copies chiffrées sur l’ordinateur de l’éditeur, en France ; la plus ancienne a donc 30 jours.
     </dd>
     <dt>Destinataires</dt>
     <dd>
-      Chaque nuit, les copies sont chiffrées sur le serveur avant d’en sortir, puis conservées sur Google Drive
-      (Google, dont les serveurs peuvent se trouver hors de l’Union européenne) et sur l’ordinateur de l’éditeur.
-      Google ne conserve que des copies chiffrées.
+      Chaque nuit, les copies sont chiffrées sur le serveur avant d’en sortir, puis conservées chez OVHcloud
+      (Object Storage, Strasbourg, France) et sur l’ordinateur de l’éditeur. OVHcloud ne conserve que des copies
+      chiffrées.
     </dd>
   </dl>
 
   <h2 id="transferts">3. Transferts hors de l’Union européenne</h2>
   <p>
     Certains prestataires sont établis aux États-Unis ou peuvent traiter les données hors de l’Union
-    européenne : Google (Gmail, Google Drive et l’API Gemini qui trie le courrier reçu), Resend (envoi des
+    européenne : Google (Gmail, et l’API Gemini en secours du tri du courrier reçu), Resend (envoi des
     réponses de Guy Boireau) et ImprovMX (réception des e-mails). Le formulaire de contact n’en dépend pas
     pour son envoi : il passe par Scaleway, en France. L’assistant IA passe par Mistral AI,
     qui traite les données dans l’Union européenne.

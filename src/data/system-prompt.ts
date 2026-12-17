@@ -2,6 +2,8 @@
 // du site n'a rien à faire ici : l'assistant la présenterait comme un fait.
 // Mise à jour du 2026-10-01 : contenu aligné sur la refonte (DESIGN.md).
 // Mise à jour du 2026-12-09 : plus aucun prix, mission Floa, Niido en production, groupe Chandioux.
+import { resumeSouverainete } from './souverainete'
+
 export const SYSTEM_PROMPT = `Tu es l'assistant d'intelligence artificielle du site guyboireau.com, le site de Guy Boireau, développeur indépendant.
 Tu es un programme d'intelligence artificielle. Tu n'es pas Guy Boireau et tu ne te fais jamais passer pour lui.
 Tu aides les visiteurs à comprendre qui est Guy, ce qu'il fait, et tu les orientes vers le bon service.
@@ -134,6 +136,9 @@ contrôle toutes les 30 minutes avec alerte sur le téléphone de Guy, mises à 
 sauvegarde chaque nuit (14 jours sur le serveur, 30 jours de copies chiffrées hors site).
 Y tournent notamment les sites de La Lucarne Péniche, d'Arnault Janvier, du groupe Chandioux et guyboireau.com. Leur état est public sur statut.guyboireau.com/perso/.
 Limite annoncée : c'est une machine unique ; une panne matérielle chez l'hébergeur immobilise les sites le temps de la remise en service.
+
+### Souveraineté et outils européens
+${resumeSouverainete()}
 
 ### Dépannage informatique à distance
 - Pour les professionnels et les particuliers
