@@ -225,27 +225,9 @@ const jsonLd = [
          dans l'écran. Sans IntersectionObserver ou en mouvement réduit, le
          contenu reste simplement à sa place (règles CSS de .apparition). -->
     <script>
-      const marquer = () => {
-        const elements = document.querySelectorAll('.apparition:not(.visible)')
-        if (!('IntersectionObserver' in window)) {
-          elements.forEach((el) => el.classList.add('visible'))
-          return
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return
-              entry.target.classList.add('visible')
-              observer.unobserve(entry.target)
-            })
-          },
-          { threshold: 0.05 }
-        )
-        elements.forEach((el) => observer.observe(el))
-      }
+      import { suivreApparitions } from '../lib/apparition'
 
-      marquer()
-      document.addEventListener('astro:page-load', marquer)
+      suivreApparitions(document.body)
     </script>
   </body>
 </html>
