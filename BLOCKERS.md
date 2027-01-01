@@ -39,6 +39,7 @@ Au 2026-11-02, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 8 · REFUTED
 
 Au 2026-12-01, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 9 · REFUTED 2** (B13 ouvert et LANDED dans la PR de cet audit : `cross-spawn` 7.1.2 ; B02 OPEN depuis 78 jours)
 Au 2026-12-15, audit hebdomadaire : **OPEN 1 · LANDED 0 · SHIPPED 10 · REFUTED 2** (B13 → SHIPPED, re-prouvé sur `main` `c8d7fcf` ; B02 OPEN depuis 92 jours)
+Au 2027-01-01, audit hebdomadaire : **OPEN 1 · LANDED 1 · SHIPPED 10 · REFUTED 2** (B14 ouvert et LANDED dans la PR de cet audit : `ws` 8.23.4 et `js-yaml` 4.3.3 ; B02 OPEN depuis 109 jours)
 
 ---
 
@@ -944,6 +945,27 @@ gh api 'repos/guyboireau/guyboireau.com/commits/c8d7fcf/check-runs' \
 - `any` et `!` en production : 0 (ESLint, règles forcées en `error`). Supabase hors services : 0.
 - Licences livrées : LGPL-3.0-or-later pour `@img/sharp-libvips-*` (copyleft faible, bibliothèque liée dynamiquement par `sharp`), aucune GPL/AGPL/SSPL.
 - B02 est ouvert depuis 92 jours.
+
+## B14 — `ws` 8.23.1 et `js-yaml` 4.3.2 high dans l'arbre de production : le check requis `ci` bloque toute PR
+
+- [ ] **statut: LANDED** · ouvert le 2027-01-01 (audit hebdomadaire) · corrigé sur `claude/eager-feynman-sh9okf` · sécurité (dépendances de production)
+
+`ws` `<=8.23.3` : GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525.
+`js-yaml` `<=4.3.2` : GHSA-2xrw-5p2q-h55j. Publiés après le dernier run vert de `main` (`805fa80`, 2026-12-24).
+L'audit est une étape du check requis `ci` : aucune PR ne peut fusionner tant que ce n'est pas corrigé.
+
+**Correctif** — `package-lock.json` seul, dans les plages déclarées.
+
+```sh
+npm ci && npm audit --omit=dev --audit-level=high; echo exit=$?
+#   main 805fa80 → high 2 (js-yaml, ws), exit=1 ; branche → high 0, exit=0
+```
+
+### Relevés du 2027-01-01 (`main` `805fa80`)
+
+- Vitest : 15 fichiers / 201 tests verts, 0 ignoré. Couverture 97,96 / 91,39 / 95,52 / 98,85 (seuils 95 / 85 / 88 / 97).
+- Lint, build, `test:csp`, `test:pages` : OK (branche). `any` et `!` en production : 0. `main` protégé.
+- Licences livrées : LGPL-3.0-or-later (`libvips` de `sharp`), aucune GPL/AGPL/SSPL.
 
 ---
 
